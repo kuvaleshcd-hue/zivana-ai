@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zivana — AI Security for Indian Shops</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+Kannada:wght@400;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --card:    #1a1a1a;
+      --border:  #2a2a2a;
+      --green:   #00e676;
+      --red:     #ff3d3d;
+      --yellow:  #ffd600;
+      --white:   #f5f5f5;
+      --muted:   #888888;
+      --radius:  14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 22px; font-weight: 900;
+      color: var(--green); letter-spacing: -0.5px;
+    }
+    .nav-cta {
+      background: var(--green); color: var(--black);
+      border: none; padding: 10px 20px;
+      border-radius: 8px; font-weight: 700;
+      font-size: 14px; cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,230,118,0.08) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,230,118,0.12);
+      border: 1px solid rgba(0,230,118,0.3);
+      color: var(--green);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 28px; letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 76px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 60px;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--black);
+      padding: 16px 32px; border-radius: 10px;
+      font-weight: 800; font-size: 16px;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      padding: 16px 32px; border-radius: 10px;
+      font-weight: 600; font-size: 16px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+    }
+
+    /* STAT TICKER */
+    .stat-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      justify-content: center;
+      padding: 28px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 700px; width: 100%;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 32px; font-weight: 900;
+      color: var(--green); display: block;
+    }
+    .stat-label {
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900; letter-spacing: -1px;
+      line-height: 1.1; margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 18px; color: var(--muted);
+      max-width: 560px; margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    /* PROBLEM */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .problem-card.highlight {
+      border-color: rgba(255,61,61,0.4);
+      background: rgba(255,61,61,0.06);
+    }
+
+    .problem-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+
+    .problem-card h3 {
+      font-size: 18px; font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .problem-card p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+    /* CCTV PROBLEMS — BIG TABLE */
+    .big-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .big-table-header {
+      background: rgba(255,61,61,0.1);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 28px;
+    }
+    .big-table-header h3 {
+      font-size: 20px; font-weight: 800;
+      color: var(--red);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 40px 1fr 1fr;
+      gap: 16px; align-items: start;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background: rgba(255,255,255,0.02); }
+
+    .row-num {
+      font-size: 20px; font-weight: 900;
+      color: var(--red); opacity: 0.5;
+    }
+
+    .row-problem h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .row-problem p { font-size: 13px; color: var(--muted); }
+
+    .row-impact {
+      background: rgba(255,61,61,0.08);
+      border: 1px solid rgba(255,61,61,0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px; color: #ff8a8a;
+      font-weight: 500;
+    }
+
+    /* HOW IT WORKS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+    }
+
+    .step-num {
+      font-size: 48px; font-weight: 900;
+      color: rgba(0,230,118,0.15);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+
+    /* COMPARISON */
+    .comparison-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .comparison-wrap { grid-template-columns: 1fr; }
+      .table-row { grid-template-columns: 32px 1fr; }
+      .row-impact { grid-column: 1 / -1; }
+    }
+
+    .comp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .comp-header {
+      padding: 18px 24px;
+      font-weight: 800; font-size: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-header.bad { background: rgba(255,61,61,0.1); color: var(--red); }
+    .comp-header.good { background: rgba(0,230,118,0.1); color: var(--green); }
+
+    .comp-item {
+      display: flex; align-items: flex-start;
+      gap: 12px; padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .comp-item:last-child { border-bottom: none; }
+
+    .comp-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .price-card.featured {
+      border-color: var(--green);
+      background: rgba(0,230,118,0.05);
+      position: relative;
+    }
+
+    .featured-badge {
+      position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--green); color: var(--black);
+      font-size: 11px; font-weight: 800;
+      padding: 4px 14px; border-radius: 100px;
+      letter-spacing: 1px; white-space: nowrap;
+    }
+
+    .price-name { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .price-amount {
+      font-size: 42px; font-weight: 900;
+      color: var(--white); line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-period { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+    .price-features { list-style: none; margin-bottom: 28px; }
+    .price-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-features li:last-child { border-bottom: none; }
+    .check { color: var(--green); font-size: 16px; }
+
+    .price-btn {
+      display: block; text-align: center;
+      padding: 14px; border-radius: 8px;
+      font-weight: 700; font-size: 15px;
+      text-decoration: none; cursor: pointer;
+      border: none; width: 100%;
+    }
+    .price-btn.outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+    .price-btn.filled {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    /* TESTIMONIAL */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .testimonial-stars { color: var(--yellow); font-size: 18px; margin-bottom: 14px; }
+    .testimonial-text { font-size: 15px; line-height: 1.7; margin-bottom: 18px; font-style: italic; color: #ccc; }
+    .testimonial-author { font-size: 13px; font-weight: 700; }
+    .testimonial-shop { font-size: 12px; color: var(--muted); }
+
+    /* ALERT PREVIEW */
+    .alert-preview {
+      background: #128C7E;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 360px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .whatsapp-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .wa-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    .wa-name { font-weight: 700; font-size: 15px; color: white; }
+    .wa-status { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+    .wa-bubble {
+      background: #DCF8C6;
+      color: #111;
+      border-radius: 12px 12px 12px 0;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .wa-time { font-size: 11px; color: #666; text-align: right; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 28px; font-weight: 900;
+      color: var(--green); margin-bottom: 12px;
+    }
+
+    .footer-sub { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+
+    .footer-links {
+      display: flex; gap: 24px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy { font-size: 13px; color: #444; }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ALERT SECTION LAYOUT */
+    .alert-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .alert-section { grid-template-columns: 1fr; }
+      h2 { letter-spacing: -0.5px; }
+      .stat-row { gap: 24px; }
+    }
+
+    /* KANNADA BADGE */
+    .kannada-badge {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      background: rgba(0,230,118,0.08);
+      border: 1px solid rgba(0,230,118,0.2);
+      color: var(--green);
+      padding: 4px 12px; border-radius: 6px;
+      font-size: 14px; display: inline-block;
+      margin-left: 8px;
+    }
+
+    /* PULSE ANIMATION */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.97); }
+    }
+
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+
+    /* SCROLL FADE */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease forwards; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🛡️ Zivana</div>
+  <a href="#contact" class="nav-cta">Get Free Demo</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇮🇳 Made for Indian Shop Owners</div>
+  <h1>Your CCTV records.<br><span>But nobody watches.</span></h1>
+  <p class="hero-sub">
+    Zivana turns your existing CCTV camera into a smart night guard.
+    The moment someone enters your closed shop — you get a WhatsApp message.
+    In under 60 seconds. No new cameras needed.
+  </p>
+  <div class="hero-buttons">
+    <a href="#contact" class="btn-primary">📱 Get Free Trial</a>
+    <a href="#how-it-works" class="btn-secondary">See How It Works →</a>
+  </div>
+  <div class="stat-row">
+    <div class="stat-item">
+      <span class="stat-num">7 Cr+</span>
+      <span class="stat-label">Small shops in India</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">60 sec</span>
+      <span class="stat-label">Alert time</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">₹0</span>
+      <span class="stat-label">New hardware needed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">90%+</span>
+      <span class="stat-label">Detection accuracy</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- THE REAL PROBLEM -->
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <h2>Your CCTV is lying to you.</h2>
+  <p class="section-sub">
+    Most shop owners think CCTV = security. It doesn't.
+    CCTV just records what happened. It doesn't stop anything.
+    Here's the truth nobody tells you.
+  </p>
+
+  <div class="problem-grid">
+    <div class="problem-card highlight">
+      <span class="problem-icon">😴</span>
+      <h3>Nobody watches at night</h3>
+      <p>You close the shop and go home. Your CCTV keeps recording — but nobody is watching. A thief enters at 2 AM. You find out the next morning when the drawer is empty.</p>
+    </div>
+    <div class="problem-card highlight">
+      <span class="problem-icon">📼</span>
+      <h3>Footage is useless after theft</h3>
+      <p>You check the recording AFTER the theft happens. By then the thief is gone, goods are missing, and the "evidence" on the recording doesn't get your money back.</p>
+    </div>
+    <div class="problem-card highlight">
+      <span class="problem-icon">💸</span>
+      <h3>Guards cost ₹13,000–₹27,000/month</h3>
+      <p>Hiring a night guard costs ₹13,000 minimum per month (with PF, ESI, and bonus). For a small Kirana shop, that's often more expensive than the shop's profit.</p>
+    </div>
+    <div class="problem-card">
+      <span class="problem-icon">🔒</span>
+      <h3>Smart cameras send your data to China</h3>
+      <p>Brands like Hikvision were just banned in India (April 2026) because they were sending footage to foreign servers. Under India's new DPDP Act, this creates legal risk for you as a shop owner.</p>
+    </div>
+    <div class="problem-card">
+      <span class="problem-icon">📡</span>
+      <h3>WiFi cameras fail in poor connectivity</h3>
+      <p>Most cheap smart cameras stop working when WiFi is slow or cuts out — exactly when you need them most. A ₹500/month internet outage = zero security.</p>
+    </div>
+    <div class="problem-card">
+      <span class="problem-icon">⚙️</span>
+      <h3>Too complicated to use</h3>
+      <p>Most "smart" CCTV systems require technical setup, multiple apps, and monthly subscriptions. Shop owners end up not using the features at all after the first week.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CCTV DRAWBACKS TABLE -->
+<section id="cctv-problems">
+  <div class="section-label">What Research Shows</div>
+  <h2>The 7 real problems with CCTV in India today</h2>
+  <p class="section-sub">Based on real data from Indian shop owners and security experts in 2026.</p>
+
+  <div class="big-table-wrap">
+    <div class="big-table-header">
+      <h3>⚠️ CCTV Drawbacks — The Honest List</h3>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">01</div>
+      <div class="row-problem">
+        <h4>Only records, doesn't alert</h4>
+        <p>Traditional CCTV has no way to notify you when something happens. It silently records while your goods are being stolen.</p>
+      </div>
+      <div class="row-impact">You check footage the next day. Loss already happened.</div>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">02</div>
+      <div class="row-problem">
+        <h4>Chinese brands now banned in India</h4>
+        <p>Hikvision, Dahua, TP-Link cameras banned for new sale from April 1, 2026 under BIS-ER / STQC certification rules by MeitY.</p>
+      </div>
+      <div class="row-impact">No software updates, no cybersecurity support, no repair service.</div>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">03</div>
+      <div class="row-problem">
+        <h4>Data goes to foreign servers</h4>
+        <p>Most cloud-connected cameras store your shop footage on servers in China or USA. Under DPDP Act 2023, this is a legal liability for Indian businesses.</p>
+      </div>
+      <div class="row-impact">Your customer's faces and shop layout are being stored abroad.</div>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">04</div>
+      <div class="row-problem">
+        <h4>WiFi cameras fail in poor internet areas</h4>
+        <p>WiFi congestion with 4+ cameras causes lag and dropped feeds. Not suitable for shops with weak or shared internet connections.</p>
+      </div>
+      <div class="row-impact">Camera goes offline exactly when you need it most.</div>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">05</div>
+      <div class="row-problem">
+        <h4>False alarms waste your time</h4>
+        <p>Basic motion sensors trigger for cats, wind, shadows, and insects. Shop owners start ignoring alerts completely after the 10th false alarm.</p>
+      </div>
+      <div class="row-impact">Real intrusion gets ignored along with the false ones.</div>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">06</div>
+      <div class="row-problem">
+        <h4>High setup and replacement cost</h4>
+        <p>A basic certified 4-camera setup now costs ₹8,000–₹15,000+ as Chinese brands exit and Indian brands scale up prices.</p>
+      </div>
+      <div class="row-impact">Small shop owners can't afford to upgrade every 3–5 years.</div>
+    </div>
+
+    <div class="table-row">
+      <div class="row-num">07</div>
+      <div class="row-problem">
+        <h4>No real-time human detection</h4>
+        <p>Standard CCTV records everything but distinguishes nothing. It cannot tell the difference between a person and a moving shadow.</p>
+      </div>
+      <div class="row-impact">No actionable alert = no real security, just expensive recording.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- HOW ZIVANA FIXES THIS -->
+<section id="how-it-works">
+  <div class="section-label">The Solution</div>
+  <h2>How Zivana works.<br>Simple as 1-2-3.</h2>
+  <p class="section-sub">No technical knowledge needed. If you can use WhatsApp, you can use Zivana.</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>We connect to your existing camera</h3>
+      <p>Zivana works with the CCTV camera you already have. No new cameras to buy, no wires to run. We install a small software box at your shop.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>You lock up and tap "ARM"</h3>
+      <p>When you close the shop, you press one button on your phone. Zivana starts watching your camera. Your phone, your control.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Thief enters → WhatsApp arrives</h3>
+      <p>Our AI detects humans (not cats, not shadows — only real people). Within 60 seconds, you get a WhatsApp message with a photo of who entered.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h3>Everything stays inside your shop</h3>
+      <p>Unlike other systems, Zivana processes everything locally on-site. No footage is sent to the cloud. 100% DPDP Act compliant. Your data stays yours.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- WHATSAPP ALERT PREVIEW -->
+<section id="alert-preview">
+  <div class="alert-section">
+    <div>
+      <div class="section-label">Real Alert Example</div>
+      <h2>This is what Ramesh<br>receives at 2:30 AM.</h2>
+      <p class="section-sub">
+        A real WhatsApp message. With a real photo.
+        In under 60 seconds of the intruder entering.
+        No app to open. No login required. Just a WhatsApp.
+      </p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; font-size:14px;">
+          <span style="color:var(--green); font-weight:700; display:block; margin-bottom:4px;">⚡ Response time</span>
+          Under 60 seconds
+        </div>
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; font-size:14px;">
+          <span style="color:var(--green); font-weight:700; display:block; margin-bottom:4px;">🎯 Accuracy</span>
+          90%+ confidence
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="alert-preview pulse">
+        <div class="whatsapp-header">
+          <div class="wa-avatar">🛡️</div>
+          <div>
+            <div class="wa-name">CyberGuard AI</div>
+            <div class="wa-status">Security Alert</div>
+          </div>
+        </div>
+        <div class="wa-bubble">
+          🚨 <strong>CyberGuard AI Alert</strong><br><br>
+          🏪 Shop: Ramesh Kirana Store<br>
+          ⏰ Time: 21 Jun 2026, 02:30 AM<br>
+          🎯 Confidence: 91%<br><br>
+          A person was detected after closing time.<br>
+          Please check your shop immediately.<br><br>
+          <em>CyberGuard AI — Protecting your shop 24/7</em>
+          <div class="wa-time">2:30 AM ✓✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="section-label">Comparison</div>
+  <h2>Zivana vs everything else.</h2>
+  <p class="section-sub">Why regular CCTV, guards, and smart cameras all fail where Zivana succeeds.</p>
+
+  <div class="comparison-wrap">
+    <div class="comp-card">
+      <div class="comp-header bad">❌ Regular CCTV + Guard</div>
+      <div class="comp-item">
+        <span class="comp-icon">❌</span>
+        <span>Guard costs ₹13,000–₹27,000/month</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">❌</span>
+        <span>Guards fall asleep, get distracted</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">❌</span>
+        <span>CCTV only records — no real-time alert</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">❌</span>
+        <span>You find out hours after theft</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">❌</span>
+        <span>No evidence of who did it in real-time</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header good">✅ Zivana AI Security</div>
+      <div class="comp-item">
+        <span class="comp-icon">✅</span>
+        <span>Starts at ₹2,999/month — no hardware cost</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">✅</span>
+        <span>AI never sleeps, never gets distracted</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">✅</span>
+        <span>WhatsApp alert in under 60 seconds</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">✅</span>
+        <span>Photo evidence sent instantly to your phone</span>
+      </div>
+      <div class="comp-item">
+        <span class="comp-icon">✅</span>
+        <span>Works on your existing CCTV — ₹0 new hardware</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2>Simple, honest pricing.</h2>
+  <p class="section-sub">No hidden charges. No long contracts. Cancel anytime. Try free for 30 days.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">STARTER</div>
+      <div class="price-amount">₹2,999</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> 1 camera supported</li>
+        <li><span class="check">✓</span> WhatsApp + Email alerts</li>
+        <li><span class="check">✓</span> Night Mode (Arm/Disarm)</li>
+        <li><span class="check">✓</span> Alert photo snapshot</li>
+        <li><span class="check">✓</span> Mobile dashboard</li>
+      </ul>
+      <a href="#contact" class="price-btn outline">Start Free Trial</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="featured-badge">MOST POPULAR</div>
+      <div class="price-name">PRO</div>
+      <div class="price-amount">₹4,999</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Up to 4 cameras</li>
+        <li><span class="check">✓</span> WhatsApp + Email alerts</li>
+        <li><span class="check">✓</span> SOS Emergency button</li>
+        <li><span class="check">✓</span> DPDP Compliance report (monthly PDF)</li>
+        <li><span class="check">✓</span> Priority support</li>
+        <li><span class="check">✓</span> Multiple alert recipients</li>
+      </ul>
+      <a href="#contact" class="price-btn filled">Start Free Trial</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-name">CA PARTNER</div>
+      <div class="price-amount">₹5,999</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Everything in Pro</li>
+        <li><span class="check">✓</span> White-label dashboard</li>
+        <li><span class="check">✓</span> Manage multiple shops</li>
+        <li><span class="check">✓</span> CA earns ₹1,800/month per client</li>
+        <li><span class="check">✓</span> Dedicated onboarding</li>
+      </ul>
+      <a href="#contact" class="price-btn outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Early Users</div>
+  <h2>What shop owners say.</h2>
+  <p class="section-sub">Real feedback from our beta testing program.</p>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Before Zivana, I used to worry every night after closing. Now I sleep properly. The WhatsApp alert came before I even got home after testing — I was shocked how fast it was."</p>
+      <div class="testimonial-author">Ramesh K.</div>
+      <div class="testimonial-shop">Kirana Store Owner, Mysuru</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"My CCTV was just recording dust for 3 years. Zivana made it actually useful. Setup was easy, the WhatsApp message came with a photo — my family was impressed."</p>
+      <div class="testimonial-author">Suresh M.</div>
+      <div class="testimonial-shop">Medical Shop Owner, Bengaluru</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I referred Zivana to two of my CA clients who were asking about shop security. The DPDP compliance report is what sold them — they didn't know their old cameras were a legal risk."</p>
+      <div class="testimonial-author">CA Priya S.</div>
+      <div class="testimonial-shop">Chartered Accountant, Bengaluru</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CTA / CONTACT -->
+<section id="contact" style="text-align:center; max-width:600px; margin:0 auto; padding:80px 24px;">
+  <div class="section-label">Get Started</div>
+  <h2>Free trial for the first 10 shops.</h2>
+  <p class="section-sub" style="margin:0 auto 36px;">
+    We're installing Zivana for free at select shops in Mysuru and Bengaluru.
+    No cost, no commitment. Just real protection for 30 days.
+  </p>
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:32px;">
+    <p style="font-size:18px; font-weight:700; margin-bottom:8px;">📱 WhatsApp us directly</p>
+    <p style="color:var(--muted); margin-bottom:20px; font-size:14px;">Send "ZIVANA FREE TRIAL" to this number</p>
+    <a href="https://wa.me/917338374900?text=ZIVANA%20FREE%20TRIAL"
+       style="display:inline-block; background:var(--green); color:var(--black); padding:16px 36px; border-radius:10px; font-weight:800; font-size:17px; text-decoration:none;">
+      💬 WhatsApp Now
+    </a>
+    <p style="margin-top:16px; font-size:13px; color:var(--muted);">
+      Also available in Kannada <span class="kannada-badge">ಕನ್ನಡ</span>
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<hr class="divider" />
+<footer>
+  <div class="footer-logo">🛡️ Zivana</div>
+  <p class="footer-sub">AI Security for Indian Shops. Built in Bengaluru. 🇮🇳</p>
+  <div class="footer-links">
+    <a href="#problem">Problem</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Zivana. DPDP Act 2023 Compliant. All data processed on-premise.</p>
+</footer>
+
+</body>
+</html>
